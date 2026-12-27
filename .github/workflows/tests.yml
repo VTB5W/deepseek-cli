@@ -1,0 +1,17 @@
+name: CLI tests
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -X utf8 -m unittest -v
+      - if: runner.os == 'Windows'
+        run: echo /exit | .\deepseek.cmd
